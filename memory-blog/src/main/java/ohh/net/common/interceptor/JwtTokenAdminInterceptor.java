@@ -73,12 +73,18 @@ public class JwtTokenAdminInterceptor implements HandlerInterceptor {
         try {
             log.info("jwt校验：{}", token);
 
-            // 如果是GET请求没有传token就直接放行，传了token就必须经过验证
+            // 如果是GET请求没有传token就直接放行，传了token尝试验证，验证失败则视为无token
             if ("GET".equalsIgnoreCase(request.getMethod())) {
-                if (token != null) {
-                    if (token.startsWith("Bearer "))
-                        token = token.substring(7);
-                    JwtUtils.parseJWT(token);
+                if (token != null && !token.isEmpty()) {
+                    try {
+                        if (token.startsWith("Bearer ")) {
+                            token = token.substring(7);
+                        }
+                        JwtUtils.parseJWT(token);
+                    } catch (Exception e) {
+                        log.warn("GET请求携带无效Token，已忽略: {}", e.getMessage());
+                        // 忽略错误，继续作为匿名请求处理
+                    }
                 }
                 return true;
             }
