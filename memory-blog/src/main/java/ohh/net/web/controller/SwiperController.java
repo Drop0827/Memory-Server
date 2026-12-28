@@ -28,7 +28,7 @@ public class SwiperController {
 
     @PostMapping
     @Operation(summary = "新增轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "OHH", order = 1)
     public Result<String> add(@RequestBody Swiper swiper) {
         try {
             boolean res = swiperService.save(swiper);
@@ -41,7 +41,7 @@ public class SwiperController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "OHH", order = 2)
     public Result<String> del(@PathVariable Integer id) {
         Swiper data = swiperService.getById(id);
         if (data == null)
@@ -54,7 +54,7 @@ public class SwiperController {
 
     @DeleteMapping("/batch")
     @Operation(summary = "批量删除轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "OHH", order = 3)
     public Result<String> batchDel(@RequestBody List<Integer> ids) {
         Boolean res = swiperService.removeByIds(ids);
 
@@ -63,7 +63,7 @@ public class SwiperController {
 
     @PatchMapping
     @Operation(summary = "编辑轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "OHH", order = 4)
     public Result<String> edit(@RequestBody Swiper swiper) {
         try {
             boolean res = swiperService.updateById(swiper);
@@ -77,7 +77,7 @@ public class SwiperController {
     @RateLimit
     @GetMapping("/{id}")
     @Operation(summary = "获取轮播图")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "OHH", order = 5)
     public Result<Swiper> get(@PathVariable Integer id) {
         Swiper data = swiperService.getById(id);
         return Result.success(data);
@@ -87,7 +87,7 @@ public class SwiperController {
     @NoTokenRequired
     @PostMapping("/list")
     @Operation(summary = "获取轮播图列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "OHH", order = 6)
     public Result<List<Swiper>> list() {
         List<Swiper> data = swiperService.list();
         return Result.success(data);
@@ -96,7 +96,7 @@ public class SwiperController {
     @RateLimit
     @PostMapping("/paging")
     @Operation(summary = "分页查询轮播图列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "OHH", order = 7)
     public Result<Map<String, Object>> paging(@RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "5") Integer size) {
         Page<Swiper> data = swiperService.list(page, size);

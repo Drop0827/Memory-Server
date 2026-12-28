@@ -6,7 +6,7 @@ import lombok.EqualsAndHashCode;
 
 /**
  * oss vo
- * @author laifeng
+ * @author OHH
  * @version 1.0
  * @date 2025/1/7 9:10
  */

@@ -22,7 +22,7 @@ public class AssistantController {
 
     @PostMapping
     @Operation(summary = "新增助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "OHH", order = 1)
     public Result<String> add(@RequestBody Assistant assistant) {
         // 将之前的都设置为 0 表示未选中
         assistantService.lambdaUpdate()
@@ -37,7 +37,7 @@ public class AssistantController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "OHH", order = 2)
     public Result<String> del(@PathVariable Integer id) {
         Assistant data = assistantService.getById(id);
         if (data == null)
@@ -51,7 +51,7 @@ public class AssistantController {
 
     @DeleteMapping("/batch")
     @Operation(summary = "批量删除助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "OHH", order = 3)
     public Result<String> batchDel(@RequestBody List<Integer> ids) {
         assistantService.removeByIds(ids);
         return Result.success();
@@ -59,7 +59,7 @@ public class AssistantController {
 
     @PatchMapping
     @Operation(summary = "编辑助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "OHH", order = 4)
     public Result<String> edit(@RequestBody Assistant assistant) {
         assistantService.updateById(assistant);
         return Result.success();
@@ -67,7 +67,7 @@ public class AssistantController {
 
     @GetMapping("/{id}")
     @Operation(summary = "获取助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "OHH", order = 5)
     public Result<Assistant> get(@PathVariable Integer id) {
         Assistant data = assistantService.getById(id);
         return Result.success(data);
@@ -75,7 +75,7 @@ public class AssistantController {
 
     @PostMapping("/list")
     @Operation(summary = "获取助手列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "OHH", order = 6)
     public Result<List<Assistant>> list() {
         List<Assistant> data = assistantService.list();
         return Result.success(data);
@@ -83,7 +83,7 @@ public class AssistantController {
 
     @PatchMapping("/default/{id}")
     @Operation(summary = "设置默认助手")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "OHH", order = 7)
     public Result<String> selectDefault(@PathVariable Integer id) {
         Assistant assistant = assistantService.getById(id);
         if (assistant == null)

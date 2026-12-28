@@ -10,16 +10,16 @@ public class CommentFormDTO {
     @TableId(type = IdType.AUTO)
     private Integer id;
 
-    @Schema(description = "评论者名称", example = "宇阳", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "评论者名称", example = "OHH", requiredMode = Schema.RequiredMode.REQUIRED)
     private String name;
 
-    @Schema(description = "评论者头像", example = "yuyang.jpg")
+    @Schema(description = "评论者头像", example = "avatar.jpg")
     private String avatar;
 
-    @Schema(description = "评论者邮箱", example = "liuyuyang1024@yeah.net")
+    @Schema(description = "评论者邮箱", example = "ohh@example.com")
     private String email;
 
-    @Schema(description = "评论者网站", example = "https://blog.liuyuyang.net")
+    @Schema(description = "评论者网站", example = "https://example.com")
     private String url;
 
     @Schema(description = "评论内容", example = "这是一段评论内容", requiredMode = Schema.RequiredMode.REQUIRED)

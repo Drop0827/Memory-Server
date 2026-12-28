@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * 对象初始化完成之后的jwt配置
  *
- * @author: laifeng
+ * @author: OHH
  */
 @AllArgsConstructor
 @EnableConfigurationProperties({JwtProperties.class})

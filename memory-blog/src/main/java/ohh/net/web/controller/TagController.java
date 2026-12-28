@@ -27,7 +27,7 @@ public class TagController {
 
     @PostMapping
     @Operation(summary = "新增标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "OHH", order = 1)
     public Result<String> add(@RequestBody Tag tag) {
         tagService.save(tag);
         return Result.success();
@@ -35,7 +35,7 @@ public class TagController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "OHH", order = 2)
     public Result<String> del(@PathVariable Integer id) {
         Tag data = tagService.getById(id);
         if (data == null)
@@ -46,7 +46,7 @@ public class TagController {
 
     @DeleteMapping("/batch")
     @Operation(summary = "批量删除标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "OHH", order = 3)
     public Result<String> batchDel(@RequestBody List<Integer> ids) {
         tagService.removeByIds(ids);
         return Result.success();
@@ -54,7 +54,7 @@ public class TagController {
 
     @PatchMapping
     @Operation(summary = "编辑标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "OHH", order = 4)
     public Result<String> edit(@RequestBody Tag tag) {
         tagService.updateById(tag);
         return Result.success();
@@ -63,7 +63,7 @@ public class TagController {
     @RateLimit
     @GetMapping("/{id}")
     @Operation(summary = "获取标签")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "OHH", order = 5)
     public Result<Tag> get(@PathVariable Integer id) {
         Tag data = tagService.getById(id);
         return Result.success(data);
@@ -73,7 +73,7 @@ public class TagController {
     @NoTokenRequired
     @PostMapping("/list")
     @Operation(summary = "获取标签列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "OHH", order = 6)
     public Result<List<Tag>> list() {
         List<Tag> data = tagService.list();
         return Result.success(data);
@@ -83,7 +83,7 @@ public class TagController {
     @NoTokenRequired
     @PostMapping("/paging")
     @Operation(summary = "分页查询标签列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "OHH", order = 7)
     public Result<Map<String, Object>> paging(@RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "5") Integer size) {
         Page<Tag> data = tagService.list(page, size);
@@ -94,7 +94,7 @@ public class TagController {
     @RateLimit
     @GetMapping("/article/count")
     @Operation(summary = "统计每个标签下的文章数量")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "OHH", order = 8)
     public Result<List<Tag>> staticArticleCount() {
         List<Tag> list = tagService.staticArticleCount();
         return Result.success(list);

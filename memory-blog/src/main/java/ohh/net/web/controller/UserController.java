@@ -31,7 +31,7 @@ public class UserController {
 
     @PostMapping
     @Operation(summary = "新增用户")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "OHH", order = 1)
     public Result<String> add(@RequestBody UserDTO user) {
         userService.add(user);
         return Result.success();
@@ -39,7 +39,7 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除用户")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "OHH", order = 2)
     public Result<String> del(@PathVariable Integer id) {
         userService.del(id);
         return Result.success();
@@ -47,7 +47,7 @@ public class UserController {
 
     @DeleteMapping("/batch")
     @Operation(summary = "批量删除用户")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "OHH", order = 3)
     public Result<String> batchDel(@RequestBody List<Integer> ids) {
         userService.delBatch(ids);
         return Result.success();
@@ -55,7 +55,7 @@ public class UserController {
 
     @PatchMapping
     @Operation(summary = "编辑用户")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "OHH", order = 4)
     public Result<String> edit(@RequestBody UserInfoDTO user) {
         userService.edit(user);
         return Result.success();
@@ -63,7 +63,7 @@ public class UserController {
 
     @GetMapping("/{id}")
     @Operation(summary = "获取用户")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "OHH", order = 5)
     public Result<User> get(@PathVariable Integer id) {
         User data = userService.get(id);
         return Result.success(data);
@@ -71,7 +71,7 @@ public class UserController {
 
     @PostMapping("/list")
     @Operation(summary = "获取用户列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "OHH", order = 6)
     public Result<List<User>> list(@RequestBody UserFilterVo filterVo) {
         List<User> list = userService.list(filterVo);
         return Result.success(list);
@@ -79,7 +79,7 @@ public class UserController {
 
     @PostMapping("/paging")
     @Operation(summary = "分页查询用户列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "OHH", order = 7)
     public Result<Map<String, Object>> paging(UserFilterVo filterVo, PageVo pageVo) {
         Page<User> data = userService.paging(filterVo, pageVo);
         Map<String, Object> result = Paging.filter(data);
@@ -88,7 +88,7 @@ public class UserController {
 
     @PostMapping("/login")
     @Operation(summary = "用户登录")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "OHH", order = 8)
     public Result<Map<String, Object>> login(@RequestBody UserLoginDTO user) {
         Map<String, Object> result = userService.login(user);
         return Result.success("登录成功", result);
@@ -96,7 +96,7 @@ public class UserController {
 
     @PatchMapping("/pass")
     @Operation(summary = "修改用户密码")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 9)
+    @ApiOperationSupport(author = "OHH", order = 9)
     public Result<String> editPass(@RequestBody EditPassDTO data) {
         userService.editPass(data);
         return Result.success("密码修改成功");
@@ -104,7 +104,7 @@ public class UserController {
 
     @GetMapping("/check")
     @Operation(summary = "校验当前用户Token是否有效")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 10)
+    @ApiOperationSupport(author = "OHH", order = 10)
     public Result<String> checkPrem(String token) {
         userService.check(token);
         return Result.success();
@@ -112,7 +112,7 @@ public class UserController {
 
     @GetMapping("/author")
     @Operation(summary = "获取作者信息")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 11)
+    @ApiOperationSupport(author = "OHH", order = 11)
     public Result<User> getAuthor() {
         User data = userService.get(1);
         return Result.success(data);

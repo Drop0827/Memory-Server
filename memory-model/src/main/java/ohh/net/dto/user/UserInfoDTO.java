@@ -8,18 +8,18 @@ public class UserInfoDTO {
     @Schema(description = "用户ID")
     private Integer id;
 
-    @Schema(description = "用户账号", example = "liuyuyang", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "用户账号", example = "ohh", requiredMode = Schema.RequiredMode.REQUIRED)
     private String username;
 
-    @Schema(description = "用户名称", example = "宇阳", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "用户名称", example = "OHH", requiredMode = Schema.RequiredMode.REQUIRED)
     private String name;
 
     @Schema(description = "用户介绍", example = "再渺小的星光，也有属于他的光芒!")
     private String info;
 
-    @Schema(description = "用户邮箱", example = "liuyuyang1024@yeah.net")
+    @Schema(description = "用户邮箱", example = "ohh@example.com")
     private String email;
 
-    @Schema(description = "用户头像", example = "yuyang.jpg")
+    @Schema(description = "用户头像", example = "avatar.jpg")
     private String avatar;
 }

@@ -18,6 +18,6 @@ public class WallEmailDTO extends EmailDTO {
     String your_content;
     @Schema(description = "回复内容", example = "必须滴", requiredMode = Schema.RequiredMode.REQUIRED)
     String reply_content;
-    @Schema(description = "文章地址", example = "https://liuyuyang.net", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "文章地址", example = "https://example.com", requiredMode = Schema.RequiredMode.REQUIRED)
     String url;
 }

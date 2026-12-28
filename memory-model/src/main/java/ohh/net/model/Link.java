@@ -15,7 +15,7 @@ public class Link extends BaseModel {
     private String title;
     @Schema(description = "网站描述", example = "这是一个网站的描述", requiredMode = Schema.RequiredMode.REQUIRED)
     private String description;
-    @Schema(description = "网站邮箱", example = "liuyuyang1024@yeah.net")
+    @Schema(description = "网站邮箱", example = "ohh@example.com")
     private String email;
     @Schema(description = "网站类型", example = "1", requiredMode = Schema.RequiredMode.REQUIRED)
     private Integer typeId;

@@ -31,7 +31,7 @@ public class CateController {
 
     @PostMapping
     @Operation(summary = "新增分类")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "OHH", order = 1)
     public Result<String> add(@RequestBody CateFormDTO cateFormDTO) {
         Cate cate = BeanUtil.copyProperties(cateFormDTO, Cate.class);
         cateService.save(cate);
@@ -40,7 +40,7 @@ public class CateController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除分类")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "OHH", order = 2)
     public Result<String> del(@PathVariable Integer id) {
         cateService.del(id);
         return Result.success();
@@ -48,7 +48,7 @@ public class CateController {
 
     @DeleteMapping("/batch")
     @Operation(summary = "批量删除分类")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 3)
+    @ApiOperationSupport(author = "OHH", order = 3)
     public Result<String> batchDel(@RequestBody List<Integer> ids) {
         for (Integer id : ids) {
             boolean e = cateService.isExistTwoCate(id);
@@ -62,7 +62,7 @@ public class CateController {
 
     @PatchMapping
     @Operation(summary = "编辑分类")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "OHH", order = 4)
     public Result<String> edit(@RequestBody CateFormDTO cateFormDTO) {
         Cate cate = BeanUtil.copyProperties(cateFormDTO, Cate.class);
         cateService.updateById(cate);
@@ -72,7 +72,7 @@ public class CateController {
     @RateLimit
     @GetMapping("/{id}")
     @Operation(summary = "获取分类")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "OHH", order = 5)
     public Result<Cate> get(@PathVariable Integer id) {
         Cate data = cateService.get(id);
         return Result.success(data);
@@ -82,7 +82,7 @@ public class CateController {
     @NoTokenRequired
     @PostMapping("/list")
     @Operation(summary = "获取分类列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "OHH", order = 6)
     public Result<List<Cate>> list(
             @Parameter(description = "默认为tree树性结构，设置为list表示列表结构") @RequestParam(defaultValue = "recursion") String pattern) {
         List<Cate> data = cateService.list(pattern);
@@ -93,7 +93,7 @@ public class CateController {
     @NoTokenRequired
     @PostMapping("/paging")
     @Operation(summary = "分页查询分类列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "OHH", order = 7)
     public Result<Map<String, Object>> paging(@RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "5") Integer size) {
         Page<Cate> data = cateService.paging(page, size);
@@ -104,7 +104,7 @@ public class CateController {
     @RateLimit
     @GetMapping("/article/count")
     @Operation(summary = "获取每个分类中的文章数量")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 8)
+    @ApiOperationSupport(author = "OHH", order = 8)
     public Result<List<CateArticleCount>> cateArticleCount() {
         List<CateArticleCount> list = cateService.cateArticleCount();
         return Result.success(list);

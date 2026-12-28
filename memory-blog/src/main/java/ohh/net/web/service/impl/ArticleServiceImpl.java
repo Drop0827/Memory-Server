@@ -226,7 +226,7 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
 
         String description = data.getDescription();
         String content = data.getContent();
-        // todo ps by:laifeng 这里需要优化，
+        // todo ps 这里需要优化，
         // 对于角色判断，请将角色逻辑移到controller层，不要在service中进行，而且可以通过aop进行操作，避免重复判断
         String token = OhhUtils.getHeader("Authorization");
         boolean isAdmin = !"".equals(token) && OhhUtils.isAdmin(token);

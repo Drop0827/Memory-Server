@@ -16,6 +16,6 @@ public class CommentEmailDTO extends EmailDTO {
     String time;
     @Schema(description = "评论内容", example = "这是一段内容", requiredMode = Schema.RequiredMode.REQUIRED)
     String content;
-    @Schema(description = "文章地址", example = "https://liuyuyang.net", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "文章地址", example = "https://example.com", requiredMode = Schema.RequiredMode.REQUIRED)
     String url;
 }

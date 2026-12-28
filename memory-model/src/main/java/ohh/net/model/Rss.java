@@ -5,11 +5,11 @@ import lombok.Data;
 
 @Data
 public class Rss {
-    @Schema(description = "作者", example = "宇阳")
+    @Schema(description = "作者", example = "OHH")
     private String author;
     @Schema(description = "网站图片", example = "http://127.0.0.1:5000/1.jpg")
     private String image;
-    @Schema(description = "网站邮箱", example = "liuyuyang1024@yeah.net")
+    @Schema(description = "网站邮箱", example = "ohh@example.com")
     private String email;
     @Schema(description = "网站类型", example = "技术类")
     private String type;

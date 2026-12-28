@@ -9,6 +9,6 @@ import org.springframework.web.bind.annotation.*;
 public class HomeController {
     @GetMapping
     public String Home() {
-        return "<h1>Hello ThriveX</h1>";
+        return "<h1>Hello Memory</h1>";
     }
 }

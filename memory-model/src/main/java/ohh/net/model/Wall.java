@@ -28,7 +28,7 @@ public class Wall extends BaseModel {
     @Schema(description = "留言内容", example = "这是一段内容", requiredMode = Schema.RequiredMode.REQUIRED)
     private String content;
 
-    @Schema(description = "邮箱", example = "3311118881@qq.com")
+    @Schema(description = "邮箱", example = "ohh@example.com")
     private String email;
 
     @Schema(description = "评论是否审核通过", example = "1")

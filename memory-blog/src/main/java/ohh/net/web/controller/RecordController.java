@@ -29,7 +29,7 @@ public class RecordController {
 
     @PostMapping
     @Operation(summary = "新增说说")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 1)
+    @ApiOperationSupport(author = "OHH", order = 1)
     public Result<String> add(@RequestBody Record record) {
         // NOTE: 数据库 images 字段为 JSON 类型，空字符串不是有效的 JSON，需要转为空数组
         if (record.getImages() == null || record.getImages().isEmpty()) {
@@ -41,7 +41,7 @@ public class RecordController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除说说")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 2)
+    @ApiOperationSupport(author = "OHH", order = 2)
     public Result<String> del(@PathVariable Integer id) {
         recordService.removeById(id);
         return Result.success();
@@ -49,7 +49,7 @@ public class RecordController {
 
     @PatchMapping
     @Operation(summary = "编辑说说")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 4)
+    @ApiOperationSupport(author = "OHH", order = 4)
     public Result<String> edit(@RequestBody Record record) {
         // NOTE: 数据库 images 字段为 JSON 类型，空字符串不是有效的 JSON，需要转为空数组
         if (record.getImages() == null || record.getImages().isEmpty()) {
@@ -62,7 +62,7 @@ public class RecordController {
     @RateLimit
     @GetMapping("/{id}")
     @Operation(summary = "获取说说")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 5)
+    @ApiOperationSupport(author = "OHH", order = 5)
     public Result<Record> get(@PathVariable Integer id) {
         Record data = recordService.getById(id);
         return Result.success(data);
@@ -72,7 +72,7 @@ public class RecordController {
     @NoTokenRequired
     @PostMapping("/list")
     @Operation(summary = "获取说说列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 6)
+    @ApiOperationSupport(author = "OHH", order = 6)
     public Result<List<Record>> list(@RequestBody FilterVo filterVo) {
         List<Record> data = recordService.list(filterVo);
         return Result.success(data);
@@ -82,7 +82,7 @@ public class RecordController {
     @NoTokenRequired
     @PostMapping("/paging")
     @Operation(summary = "分页查询说说列表")
-    @ApiOperationSupport(author = "刘宇阳 | liuyuyang1024@yeah.net", order = 7)
+    @ApiOperationSupport(author = "OHH", order = 7)
     public Result<Map<String, Object>> paging(@RequestBody FilterVo filterVo, PageVo pageVo) {
         Page<Record> data = recordService.paging(filterVo, pageVo);
         Map<String, Object> result = Paging.filter(data);
